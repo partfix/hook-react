@@ -1,25 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    <main style={{ padding: '2rem', alignItems: 'center' }}>
+      <AddUp />
+    </main>
+  )
 }
 
-export default App;
+function AddUp() {
+
+  const [click, setClicker] = useState(0);
+  const [isOpen, setIsOpen] = useState(true);
+
+  function adder() {
+    setClicker((curClick) => curClick + 1)
+  }
+
+  return (
+    <>
+      <button style={{ marginLeft: "10rem" }} onClick={() => setIsOpen((close) => !close)}>&times;</button>
+
+      {isOpen &&
+        (<div>
+          <span style={{ paddingRight: "1rem" }}>{click}</span>
+          <button onClick={adder} >click me!</button>
+          <span>{(click === 20) ? <Message /> : ""}</span >
+        </div>
+        )
+      }
+    </>
+  )
+}
+
+function Message() {
+  return (
+    <p>You reached 20 count!</p>
+  )
+}
